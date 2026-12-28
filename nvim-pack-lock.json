@@ -45,8 +45,9 @@
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "hotpot.nvim": {
-      "rev": "27cc1025960eae88ad1dd270376f69be7a2d9174",
-      "src": "https://github.com/rktjmp/hotpot.nvim"
+      "rev": "93f35e99012d678a6bb756a182ce892a0c59b337",
+      "src": "https://github.com/rktjmp/hotpot.nvim",
+      "version": "2.0.0 - 3.0.0"
     },
     "mason-lspconfig.nvim": {
       "rev": "ae609525ddf01c153c39305730b1791800ffe4fe",
