@@ -66,8 +66,9 @@
       "src": "https://github.com/milanglacier/minuet-ai.nvim"
     },
     "neo-tree.nvim": {
-      "rev": "2d04b7a422c9f84788bbb4e5ca2634c81dd0f5a3",
-      "src": "https://github.com/nvim-neo-tree/neo-tree.nvim"
+      "rev": "f3f3bf73414e400cf9fc13fda50f00404a8f8ab1",
+      "src": "https://github.com/nvim-neo-tree/neo-tree.nvim",
+      "version": "'3.42.0'"
     },
     "neogit": {
       "rev": "73870229977fdd8747025820e15e98cfde787b9c",
