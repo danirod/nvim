@@ -1,12 +1,11 @@
 ;; LSP and completion. I might merge this and format.fnl into coding.fnl
 
-(import-macros {: uses-pack! : wk-spec!} :deezmacros)
+(import-macros {: uses-pack!} :deezmacros)
 
 (uses-pack! "https://github.com/williamboman/mason.nvim"
             "https://github.com/williamboman/mason-lspconfig.nvim"
-            "https://github.com/hrsh7th/cmp-nvim-lsp"
-            "https://github.com/hrsh7th/nvim-cmp"
-            "https://github.com/saadparwaiz1/cmp_luasnip"
+            {:src "https://github.com/saghen/blink.cmp"
+             :version (vim.version.range "^1.10.2")}
             "https://github.com/j-hui/fidget.nvim"
             "https://github.com/neovim/nvim-lspconfig"
             "https://github.com/dgagn/diagflow.nvim")
@@ -40,7 +39,6 @@
 (vim.lsp.enable :vala_ls)
 
 ;; TODO: configure keybindings. K for the hover docs.
-;; TODO: assert completion is working.
 (let [diagflow (require :diagflow)]
   (diagflow.setup {:enable true :placement :inline}))
 
@@ -55,20 +53,14 @@
   (vim.api.nvim_create_autocmd :LspAttach
                                {: group :callback lsp-attach-callback}))
 
-;; cmp is the completion engine -- not usually required, but i also want to have luasnip
-(let [cmp (require :cmp)
-      luasnip (require :luasnip)]
-  (cmp.setup {:snippet {:expand (fn [args]
-                                  (luasnip.lsp_expand args.body))}
-              :sources (cmp.config.sources [{:name :nvim_lsp} {:name :luasnip}]
-                                           [{:name :buffer}])
-              :mapping (cmp.mapping.preset.insert {:<C-b> (cmp.mapping.scroll_docs -4)
-                                                   :<C-f> (cmp.mapping.scroll_docs 4)
-                                                   :<C-Space> (cmp.mapping.complete)
-                                                   :<C-e> (cmp.mapping.abort)
-                                                   :<C-o> (cmp.mapping.confirm {:select true})})
-              :window {:completion (cmp.config.window.bordered)
-                       :documentation (cmp.config.window.bordered)}}))
+(let [blink (require :blink.cmp)]
+  (blink.setup {:keymap {:preset :default
+                        :<C-L> [:snippet_forward :fallback]
+                        :<C-J> [:snippet_backward :fallback]}
+                :fuzzy {:implementation :lua}
+                :sources {:per_filetype {:gitcommit [:snippets]}}
+                :completion {:menu {:border :single}
+                             :documentation {:auto_show true :window {:border :single}}}}))
 
 ;; LSP status notifications
 (let [fidget (require :fidget)]

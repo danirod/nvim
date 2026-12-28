@@ -12,7 +12,6 @@
 (require :deezconf.format)
 (require :deezconf.fzf)
 (require :deezconf.git)
-(require :deezconf.luasnip)
 (require :deezconf.lsp)
 (require :deezconf.marks)
 (require :deezconf.neotree)
