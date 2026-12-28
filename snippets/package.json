@@ -19,6 +19,18 @@
           "java"
         ],
         "path": "./java.json"
+      },
+      {
+        "language": [
+          "all"
+        ],
+        "path": "./spdx.json"
+      },
+      {
+        "language": [
+          "gitcommit"
+        ],
+        "path": "./gitcommit.json"
       }
     ]
   }

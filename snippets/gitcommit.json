@@ -1,0 +1,22 @@
+{
+  "assisted_by": {
+    "prefix": "ai",
+    "description": "Generic Assisted-By trailer",
+    "body": "Assisted-by: $0"
+  },
+  "assisted_by_gpt": {
+    "prefix": "ai-gpt",
+    "description": "Add an Assisted-by trailer for GPT:6.2",
+    "body": "Assisted-by: GPT:6.2$0"
+  },
+  "assisted_by_grok": {
+    "prefix": "ai-grok",
+    "description": "Add an Assisted-by trailer for Grok:4.7",
+    "body": "Assisted-by: Grok:4.7$0"
+  },
+  "assisted_by_deepseek": {
+    "prefix": "ai-deepseek",
+    "description": "Add an Assisted-by trailer for DeepSeek:V4.1-Flash-1214",
+    "body": "Assisted-by: DeepSeek:V4.1-Flash-1214$0"
+  }
+}
