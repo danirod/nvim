@@ -2,12 +2,16 @@
 
 (import-macros {: uses-pack!} :deezmacros)
 
-(uses-pack! "https://github.com/williamboman/mason.nvim"
-            "https://github.com/williamboman/mason-lspconfig.nvim"
+(uses-pack! {:src "https://github.com/williamboman/mason.nvim"
+             :version (vim.version.range "^2.3.1")}
+            {:src "https://github.com/williamboman/mason-lspconfig.nvim"
+             :version (vim.version.range "^2.3.0")}
             {:src "https://github.com/saghen/blink.cmp"
              :version (vim.version.range "^1.10.2")}
-            "https://github.com/j-hui/fidget.nvim"
-            "https://github.com/neovim/nvim-lspconfig"
+            {:src "https://github.com/j-hui/fidget.nvim"
+             :version (vim.version.range "^2.0.0")}
+            {:src "https://github.com/neovim/nvim-lspconfig"
+             :version (vim.version.range "^2.14.0")}
             "https://github.com/dgagn/diagflow.nvim")
 
 ;; TODO: Since both format.fnl and lsp.fnl this also should be part of coding.fnl.
@@ -64,7 +68,8 @@
 
 ;; LSP status notifications
 (let [fidget (require :fidget)]
-  (fidget.setup {:notification {:window {:winblend 0 :border :none}}}))
+  (fidget.setup {:logger {:level vim.log.levels.OFF :max_size false}
+                 :notification {:window {:winblend 0 :border :none}}}))
 
 ; Note: I am intentionally NOT disabling semantic formatting because maybe the thing has gone better
 ; in the last two years. I am still vigilant and this comment is mostly a recall for me to port

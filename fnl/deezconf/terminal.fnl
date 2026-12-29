@@ -1,6 +1,7 @@
 (import-macros {: uses-pack! : wk-spec!} :deezmacros)
 
-(uses-pack! "https://github.com/akinsho/toggleterm.nvim")
+(uses-pack! {:src "https://github.com/akinsho/toggleterm.nvim"
+             :version (vim.version.range "^2.13.1")})
 
 (let [toggleterm (require :toggleterm)
       wk (require :which-key)]

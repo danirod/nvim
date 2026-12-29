@@ -3,7 +3,8 @@
 ; Keybindings not working?
 ; (uses-pack! "https://github.com/chentoast/marks.nvim")
 
-(uses-pack! "https://github.com/tomasky/bookmarks.nvim")
+(uses-pack! {:src "https://github.com/tomasky/bookmarks.nvim"
+             :version (vim.version.range "^0.1.10")})
 
 (let [bookmarks (require :bookmarks)
       wk (require :which-key)

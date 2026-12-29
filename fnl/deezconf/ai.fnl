@@ -1,6 +1,7 @@
 (import-macros {: uses-pack! : api-key! : wk-spec!} :deezmacros)
 
-(uses-pack! "https://github.com/milanglacier/minuet-ai.nvim")
+(uses-pack! {:src "https://github.com/milanglacier/minuet-ai.nvim"
+             :version (vim.version.range "^0.11.0")})
 
 ; I couldn't find an AI engine that suited my intentions, so I basically made
 ; my own here. This is minuet-ai, but configured in manual mode instead of

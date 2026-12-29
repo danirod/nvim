@@ -1,6 +1,7 @@
 (import-macros {: uses-pack! : wk-spec!} :deezmacros)
 
-(uses-pack! "https://github.com/folke/which-key.nvim")
+(uses-pack! {:src "https://github.com/folke/which-key.nvim"
+             :version (vim.version.range "^3.17.0")})
 
 (let [which-key (require :which-key)]
   (which-key.setup {:preset :modern :delay 0})

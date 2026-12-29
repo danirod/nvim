@@ -1,8 +1,11 @@
 (import-macros {: on-filetype! : uses-pack!} :deezmacros)
 
-(uses-pack! "https://github.com/navarasu/onedark.nvim")
-(uses-pack! "https://github.com/nvim-mini/mini.icons")
-(uses-pack! "https://github.com/nvim-tree/nvim-web-devicons")
+(uses-pack! {:src "https://github.com/navarasu/onedark.nvim"
+             :version (vim.version.range "^1.4.0")})
+(uses-pack! {:src "https://github.com/nvim-mini/mini.icons"
+             :version (vim.version.range "^0.19.0")})
+(uses-pack! {:src "https://github.com/nvim-tree/nvim-web-devicons"
+             :version "v0.101.1"})
 
 ;; onedark my beloved
 (let [onedark (require :onedark)]

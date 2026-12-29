@@ -1,7 +1,8 @@
 (import-macros {: uses-pack! : wk-spec!} :deezmacros)
 
 (uses-pack! "https://github.com/folke/twilight.nvim"
-            "https://github.com/folke/zen-mode.nvim")
+            {:src "https://github.com/folke/zen-mode.nvim"
+             :version (vim.version.range "^1.4.1")})
 
 (let [twilight (require :twilight)
       zen (require :zen-mode)

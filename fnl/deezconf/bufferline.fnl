@@ -2,7 +2,8 @@
 
 (set vim.opt.termguicolors true)
 
-(uses-pack! "https://github.com/akinsho/bufferline.nvim")
+(uses-pack! {:src "https://github.com/akinsho/bufferline.nvim"
+             :version (vim.version.range "^4.9.1")})
 
 (let [bufferline (require :bufferline)
       wk (require :which-key)]

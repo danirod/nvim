@@ -2,7 +2,8 @@
 
 (local wk (require :which-key))
 
-(uses-pack! "https://github.com/lewis6991/gitsigns.nvim"
+(uses-pack! {:src "https://github.com/lewis6991/gitsigns.nvim"
+             :version (vim.version.range "^2.1.0")}
             "https://github.com/nvim-lua/plenary.nvim"
             "https://github.com/NeogitOrg/neogit")
 
